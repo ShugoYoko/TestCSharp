@@ -1,0 +1,173 @@
+(Chap_7)　Polymorphism
+**用語**
+１）同じ名前のメソッドを通して、複数のインスタンスの動作を切り替えることができることを何というか。
+２）派生クラスから基本クラスへの変換は何と言い、どのように行われるか。
+　基本クラスから派生クラスへの変換は何といい、どのように行うか。
+３）値型をObjectに変換することを何と言い、その逆の変換を何というか。
+４）隠蔽するとポリモーフィズムはどうなるか。
+５）オーバーライド前提の戻り値の型とパラメータリストだけ宣言したメソッドを何と言い、キーワードは何か。
+６）継承を許可したくないクラスに付けるキーワードは何か。
+７）インターフェースのアクセス修飾子はデフォルトで何か。
+８）インターフェースが抽象クラスと比較して継承の観点でできることを答えよ。
+
+**コード**
+１）インターフェースに関してカッコを埋めよ。
+(1) IGetInfo{
+    //デフォルト実装で"A"を出力
+    void MethodA() (2)
+    void GetInfo();}
+class SampleGetInfo (3){
+    public void (4)    {
+        Console.WriteLine("class");
+    }}
+class Sample{
+    static void Main()    {
+        var s = new SampleGetInfo();
+        s.GetInfo();
+        (5).MethodA();}
+}
+
+２）型switchについて以下のカッコを埋めよ。
+class Test
+{
+    public string TestString(1)(T prm){
+        switch (prm)
+        {
+            //int型の場合
+            case (2):
+                return n.ToString();
+            //string型で文字数が3文字以上のとき
+            case (3):
+                return str;
+            default:
+                return "Number";}}}
+
+
+(Chap_8)　Exception
+**用語**
+１）例外を検知することを何というか。
+２）例外を再スローするときどのように書くか。
+３）オーバーフローの例外を捕捉したいときに使うキーワードと、捕捉したくないときに使用するキーワードを答えよ。
+
+**コード**
+１）以下のカッコを埋めよ。
+//自作の例外
+class CustomException (1)
+{
+    //コンストラクタで基本例外のコンストラクタを呼び出す:パラメータmsg
+    public CustomException(string msg) (2){}
+}
+class Sample
+{static void Main(){//例外処理
+        (3) {
+            int a = 10;
+            int b = 0;
+            a /= b;
+            //Custom例外を投げる
+            (4)("CE");
+        }
+        (5) //全ての例外を捕捉する。(5)と(6)はひと固まり<ブロックを省略したり、キーワードのみでも可>
+        (6) //例外に条件を追加(ex:DivideByZeroExceptionか ArithmeticException)
+        {Console.WriteLine(ex.(7));}//メッセージを出力
+        (8) //確実に実行する
+        {Console.WriteLine("Close");}  }　}
+
+
+(Chap_9)　Arrays and Structures
+**用語**
+１）構造体はどういった状況のときに使うべきか。2つの条件を述べよ。
+２）タプルの同値判定はどのように行われるか。
+３）レコードのデータ型は値型になるか、参照型になるか。その型を切り替えるためのキーワードは何か。
+
+**コード**
+〇　以下回答せよ。
+class Sample
+{
+    static void Main()
+    {
+        //１）1,3,5 のint型の配列を変数arrayに格納せよ。
+
+        //２）3次元のint型の配列aに、2×3×4のサイズの配列を確保せよ。
+
+        //３）3次元のint型配列bに、{ { 1, 2, 3 }, { 4, 5, 6 } }, { { 7, 8, 9 }, { 10, 11, 12 } } を格納し、
+        //Console.WriteLine(b[1, 1, 2]);で何を出力するか答えよ。
+
+
+        //４）配列bの要素数の取得と、bの1行目の要素数を取得せよ。
+
+
+        //５）ジャグ配列dを作成せよ。dの1行目{1,2,3}、dの2行目{4,5,6,7}、dの3行目{8,9}とせよ。また次元数の取得をせよ。
+
+
+        //６）22,12,2 をint型の配列arrに格納し、昇順で並べよ。
+
+        //７）int x = 1, y = 2; でタプルtを作成し、1を型推論で、2を型推論を使用しない方法で出力せよ。
+        int x = 1, y = 2;
+
+        //８）以下のタプル関数についてカッコを埋めよ。
+        (1) GetMember() //string name,int age
+        {
+            return ("wing", 5);
+        }
+
+        (2) = GetMember(); //int age だけ取得
+        Console.WriteLine(getAge);
+
+        //９）型に?を付けた型を何というか。
+        // またstring? name = "a";について、int nにname.Lengthを格納せよ。(nameがnullの時は10を格納せよ。)
+        string? name = "a";
+
+    }
+}
+
+１０）以下の読み取り専用構造体についてカッコを埋めよ。
+(1) struct RS
+{
+    public (1) int A;
+    public string B (2) //読み取り専用はキーワード省略可
+    public RS(int a, string b)
+    {
+        A = a;
+        B = b;
+    }
+}
+class Sample
+{
+    static void Main()
+    {
+        var rs1 = (3);//RS構造体を(4, "Wing")で生成
+        RS rs2 = (4); //規定値で生成
+    }
+}
+
+１１）以下のカッコを埋めよ。
+//プライマリーコンストラクタ:float Lat, float Lon
+//アクセサーはget,init
+class Test{
+    public (1); //レコードでプライマリーコンストラクタ:float Lat, float Lon
+    static void Main()
+    {
+        var p1 = new Point(34.6f, 152.6f); //レコードは不変なデータ型で使用
+        var p2 = p1 (2); //データが一部異なるものを複製 Lon = 110.0f
+    }
+}
+
+１２）以下のカッコを埋めよ。
+class Competition
+{
+    public string? City { get; set; }
+    readonly int Year;
+    public Competition(int y)
+    {
+        Year = y;
+    }
+}
+
+class Sample
+{
+    static void Main()
+    {
+        //Yearに100,Cityに"test"を代入
+        var os = new (1);
+    }
+}

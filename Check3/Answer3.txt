@@ -1,0 +1,52 @@
+(Chap_7)　Polymorphism
+**用語**
+１）多態性（ポリモーフィズム）
+２）アップキャスト、暗黙的、ダウンキャスト、明示的
+３）ボックス化、ボックス化解除
+４）ポリモーフィズムは機能しない
+５）抽象メソッド、abstract
+６）sealed
+７）public abstract
+８）複数継承が可能(:IA,IB)
+
+**コード**
+１）(1)interface (2)=> Console.WriteLine("A"); (3): IGetInfo (4) GetInfo() (5)((IGetInfo)s)
+２）(1)<T> (2)int n (3)string str when str.Length >= 3
+
+
+(Chap_8)　Exception
+**用語**
+１）例外をキャッチする（捕捉する）
+２）throw;
+３）checked,unchecked
+
+**コード**
+１）(1): Exception (2): base(msg) (3)try (4)throw new CustomException (5)catch (Exception ex)
+   (6)when (ex is DivideByZeroException || ex is ArithmeticException)　(7)Message (8)finally
+
+
+(Chap_9)　Arrays and Structures
+**用語**
+１）１．サイズが小さい、２．継承の必要がない
+２）タプル内の各要素が順番に比較され、すべての要素が等しいか判定
+３）参照型、struct
+
+**コード**
+１）var array = new int[] { 1, 2, 3 };
+２）var a = new int[2, 3, 4];
+３）var b = new int[,,] { { { 1, 2, 3 }, { 4, 5, 6 } }, { { 7, 8, 9 }, { 10, 11, 12 } } };
+　　12
+４）b.Length , b.GetLength(1)
+５）    var d = new int[3][]; //一度で定義できない。
+        d[0] = new int[] { 1, 2, 3 };
+        d[1] = new int[] { 4, 5, 6, 7 };
+        d[2] = new int[] { 8, 9 };
+        d.Rank
+６） var arr = new int[] { 22, 12, 2 };
+　　 Array.Sort(arr);
+７）var t = (x, y);　Console.WriteLine(t.x);　Console.WriteLine(t.Item2);
+８）(1)(string name, int age) (2)(_, int getAge)
+９）null許容型、int n = name?.Length ?? 10;
+１０）(1)readonly (2){ get; } (3)new RS(4, "Wing")　(4)default
+１１）(1)record Point(float Lat, float Lon) (2)with { Lon = 110.0f }
+１２）(1) Competition(100) { City = "test" }

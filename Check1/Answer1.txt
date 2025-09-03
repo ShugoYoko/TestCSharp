@@ -1,0 +1,61 @@
+(Chap_1)　Basic
+**用語**
+１）//　, 　/*　*/
+２）{}　, ;
+３）完全修飾名、using
+４）識別子
+５）エントリーポイント、Main
+
+
+(Chap_2)　Data type & Variable
+**用語**
+１）初期化
+２）整数型と実数型
+３）decimal
+４）ブロック単位　ローカル変数
+５）暗黙的変換
+６）スタック　スタック：アドレス、ヒープ：データ<GCがこれを破棄>
+７）string型以外の組み込み型、列挙型、構造型
+
+**コード**
+１）int a;  Camel形式
+２）const short Cons = 10;  Pascal形式(ConstNumeber) MAX_POINTなどの表記は避ける
+３）double d = 1.23e3;
+    float f = 1.0f;
+４）char c = '観';
+５）string name = "C:\\user";
+　string name = @"C:\user";
+６）(1)TryParse   (2)ToString()  (3)is
+７）
+        var days = new char[] { '月', '火', '水' };
+        Console.WriteLine(days[1]);
+８）
+enum Day
+{
+    Sun,
+    Mon,
+    Tue,
+}
+class Test{
+public static void Main(){
+        Console.WriteLine(Day.Mon);
+        Console.WriteLine((int)Day.Mon);}
+}
+９）(1)public  (2)struct
+
+
+(Chap_3)　Expressions and operators
+**用語**
+１）式　評価する
+２）文　ブロック
+３）& | ! ^
+４）&&  ||
+５）アドレス
+
+**コード**
+１）
+        Console.WriteLine(5 / 2);
+        Console.WriteLine(5 % 2);
+２）Console.WriteLine(++a);
+３）Console.WriteLine(x >= 0 ? x : -x);
+４）b += 2;

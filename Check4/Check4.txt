@@ -1,0 +1,320 @@
+(Chap_10)　Advanced Programming
+**用語**
+１）複数のメソッドの代表となるデリケートを作るときのキーワードを答えよ。
+２）デリケートに複数のメソッドを登録する演算子と解除する演算子を答えよ。
+３）上から順に処理される普通の処理を何というか。また複数の処理が並んで実行される処理を何というか。
+４）ThreadクラスやThreadPoolクラスを統合したクラスを何というか。
+５）複数の処理をスレッド化して、並列処理するメソッドを答えよ。
+６）ファイルスコープで名前空間FileWindowを適用するためにどう記載するか。
+７）プロジェクト全てのコードで宣言されたusingディレクティブを適用するキーワードを答えよ。
+８）trueとfalseの演算子をオーバーロードする場合に注意すべきことを答えよ。
+
+**コード**
+〇　以下回答せよ。
+class Sample
+{
+    static void Main()
+    {
+        // １）戻り値なし用の汎用デリケートを用いて、変数delValにラムダ式でint型の数値を入れたら、
+        // それを出力する式を格納せよ。またdelValに123を入れて呼び出せ。
+
+
+        //２）戻り値がある用の汎用デリケートを用いて、変数func1にラムダ式でint型のa*bと答えを返す式を格納せよ。
+        //また破棄する時に使用するキーワードを答えよ。 
+
+
+        //３）var month = DateTime.Now.Month;を取得後、switch式で
+        //1は"睦月"、7又は8が"夏休み"、それ以外を month + "月" で変数strに格納せよ。
+        var month = DateTime.Now.Month;
+       
+    }
+}
+４）以下のカッコを埋めよ。
+public class SampleLambda
+{
+    private int num;
+    public string Name (1);//ラムダ式プロパティ{get;}="nothing"に相当
+    public SampleLambda() (2);//ラムダ式コンストラクター:num=3
+    public int Multi(int a) (3);//ラムダ式メソッド:a*num
+}
+５）以下のカッコを埋めよ。
+public delegate void SampleEvent();
+public class SampleLambda
+{
+    public (1) SampleEvent ThreeEvent (2);//イベントハンドラーを使用、ラムダ式で初期化
+}
+６）以下のカッコを埋めよ。
+class Sample
+{
+    static void ShowThreadInfo(String s)
+    {
+        Console.WriteLine("{0} thread ID: {1}",
+                          s, Thread.CurrentThread.ManagedThreadId);
+    }
+    static void Main()
+    {
+        ShowThreadInfo("App");
+        var task = (1);//ShowThreadInfo("test")の処理のインスタンス化と実行をまとめてできるメソッド
+        task.(2);//タスクが終了するまでアプリケーションを待機させる
+    }
+}
+７）以下のカッコを埋めよ。(非同期処理のキーワードを使用)
+class Sample
+{
+    static (1) ThreadASync()
+    {
+        long val = 0;
+        return (2)(() =>
+        {
+            for (int i = 1; i <= 1e9; i++)
+            {
+                val += i;
+            }
+            return val;
+        });
+    }
+    static void Main()
+    {
+        Console.WriteLine("start");
+        Task<long> t = ThreadASync();
+        Console.WriteLine((3)); //tスレッドの結果を出力
+    }
+}
+８）+演算子のオーバーロード、キャスト演算子のオーバーロードについて以下のカッコを埋めよ。
+class TestClass
+{
+    readonly int num;
+    public TestClass(int num)
+    {
+        this.num = num;
+    }
+    public (1)(TestClass a, TestClass b)
+    {
+        return new TestClass(a.num + b.num);
+    }
+    //キャスト演算子のオーバーロード（明示的）int→TestClass
+    public (2)(int num)
+    {
+        return new TestClass(4);
+    }
+}
+またキャスト演算子の暗示的なオーバーロードのキーワードを答えよ。
+９）既に存在するクラスを継承せずにメソッドを追加したものを何というか。<stringに追加する等>
+また以下のカッコを埋めよ。
+(1) class Test
+{
+    //stringクラスにメソッドを追加
+    (2) int Hex2Int((3))
+    {
+        return Convert.ToInt32(s, 16);
+    }
+}
+１０）コンストラクターの逆操作を何というか。また以下のカッコを埋めよ。
+class Member
+{
+    public readonly int No;
+    public readonly string? Name;
+    public Member(int n, string? name)
+    {
+        No = n;
+        Name = name;
+    }
+    public void (1) //分解のためのメソッド
+    {
+        No = this.No;
+        Name = this.Name;
+    }
+}
+
+class Sample
+{
+    static void Main()
+    {
+        var m1 = new Member(1, "yoko");
+        var (2) = m1; //分解 no1,name1に格納
+        if (m1 is (3)) //isパターン:MemberのNoが1に一致したらNameを取り出す
+        {
+            Console.WriteLine(test);
+        }
+    }
+    static int select1(Member? m)
+    {
+        return m switch
+        {
+            (4) => 0, //位置指定パターン Member(1, "yoko")と一致
+            (5) => 1,//プロパティパターン Member(2, "sho")と一致
+            (6) => -1, //プロパティ(null以外)
+            _ => -2,//それ以外
+        };
+    }
+    //タプル一致
+    static int select2(int n, string? m)
+    {
+        return (n, m) switch
+        {
+            (7) => 1, //タプルが[1,keita]と一致したら
+            _ => 2,
+        };
+    }
+}
+
+
+(Chap_11)　Library
+**用語**
+１）処理対象とするデータ型を汎用的な形で記述できる仕組みを何というか。
+２）キーによって自動的に並べ替えられるリストと辞書を何というか。
+３）非同期処理でイテレータを作成するときの戻り値の型を答えよ。
+４）default(型)で規定値が得られるが、参照型の時は何で、数値の時は何になるか。
+５）unsafeでない通常のコードでstackallocを使うための構造体は何か。
+６）LINQは実際にデータを取り出す時に実行されるがこれを何というか。
+７）６）ではなく即時実行するにはどうすればよいか。
+
+**コード**
+１）以下のカッコを埋めよ。
+class Medal
+{
+    public readonly int gold;
+    public readonly int silver;
+    public Medal(int g, int s) { gold = g; silver = s; }
+}
+
+class Sample
+{
+    static void Main()
+    {
+        //コレクション初期化子で("Hello", "World")<List:string>
+        var slist = (1);
+        slist.(2); //追加<"test">
+        slist.(3); //削除<"World">
+        Console.WriteLine((4)); //index:1を参照
+        (5) //全要素取り出し
+        {
+            Console.WriteLine(s);
+        }
+        slist.(6); //初期化
+
+        //Stack:int を準備
+        var st = (7);
+        st.(8); //10 を追加
+        Console.WriteLine((9)); //一番上を取り出して削除
+
+        //Queue:int を準備
+        var q = (10);
+        q.(11); //11 を追加
+        Console.WriteLine((12)); //一番下を取り出し削除
+
+        //インデックス初期化子でDictionary:sting<Japan>,Medal<10,20>を作成
+        var win = (13);
+        win(14); //インデックス"China"でMedal(10, 20)を追加
+        win.(15); //Addメソッドで"US":Medal(20, 25)を追加
+        foreach (var kp in win)
+        {
+            Console.WriteLine($"国名:{(16)},金メダル数:{(17)}");
+        }
+        win.(18); //初期化
+
+        var price = 645.1;
+        //var strに逐語的文字列と文字列補完を使って
+        //「(改行)Price:<円マーク><price>(改行)Tax:<price*0.08で小数第2位まで>」を格納せよ。
+        var str=(19)
+
+    }
+}
+２）以下のカッコを埋めよ。
+class Sample
+{
+    static void Main()
+    {
+        (1) factorial(int num) //1からnumまで列挙できるイテレータな関数
+        {
+            for (int i = num; i >= 0; i--)
+            {
+                if (num >= 10) { (2); }//10以上だと終了
+                (3);
+            }
+        }
+        foreach (var s in factorial(10))
+        {
+            Console.WriteLine(s);
+        }
+    }
+}
+３）以下のカッコを埋めよ。
+class TestClass(1) //ジェネリックでType
+{
+    private Type[] arr;
+    public void Info(2) //ジェネリックでT;in T p;Tはパラメータなしのコンストラクターがあるという制約
+    {
+        var type = p.GetType;
+        Console.WriteLine(type);
+    }
+    public TestClass()
+    {
+        arr = new Type[2];
+    }
+}
+
+class Test
+{
+    static void Main()
+    {
+        var t1 = new TestClass<int>();
+        t1.(3);//メソッドInfoでパラメータはt1
+    }
+}
+４）以下のファイルの読み書きに関するソースのカッコを埋めよ。
+class Sample
+{
+    static void Main()
+    {
+        void Write(string fileName) //常にファイルを上書き
+        {
+            //その変数のスコープから外れるときにDisposeメソッドが呼ばれる
+            (1) sw = (2);
+            sw.(3)("sample");//1行書き込み
+        }
+        void Read(string fileName) //ファイル読み込み
+        {
+            (4) sr = (5);
+            string? line = default;
+            while (((6)) != null)
+            {
+                Console.WriteLine(line);
+            }
+        }
+        try
+        {
+            string fileName = "sample.txt";
+            Write(fileName);
+            Read(fileName);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+}
+５）urlにアクセスして内容の文字列を取得するプログラムについてカッコを埋めよ。
+class Sample
+{
+    (1) Client = new();
+    static void Main()
+    {
+        (2) GetWebLengthAsync(string url)
+        {
+            var context = (3) Client.GetStringAsync(url); //url先の文字列の取得
+            Console.WriteLine(context.Length);
+        }
+        GetWebLengthAsync("https://www.yahoo.co.jp/").(4);
+    }
+}
+６）LINQに関して以下のカッコを埋めよ。
+class Sample
+{
+    static void Main()
+    {
+        var nums = new int[] { 1, 2, 9, 29, 35 };
+        //30未満を抽出(メソッド構文)
+        var numsMethod = nums.Where(x => x < 30);
+    }
+}

@@ -1,0 +1,64 @@
+(Chap_10)　Advanced Programming
+**用語**
+１）delegate
+２）+,-
+３）同期処理、非同期処理
+４）Taskクラス
+５）Parallel.Invoke()
+６）namespace FileWindow;
+７）global usingディレクティブ
+８）trueとfalseの両方の演算子をオーバーロードする
+
+**コード**
+１）        
+Action<int> delVal = (n) => { Console.WriteLine(n); };
+delVal(123);
+２）Func<int, int, int> func1 = (a, b) => a * b;
+//{}で囲まないと代入かreturnを意味する。　
+    _ //_=func1(456,789);等
+３）
+        var str = month switch
+        {
+            1 => "睦月", //1は"睦月"
+            _ when month == 7 || month == 8 => "夏休み", //7又は8の時、"夏休み"
+            _ => month + "月", //それ以外
+        };
+４）(1)=> "nothing" (2)=> num = 3 (3)=> a * num
+５）(1)event (2) = () => { }
+６）(1)Task.Run(() => ShowThreadInfo("test"))　(2)Wait()
+７）(1)async Task<long> (2)await Task.Run (3)t.Result
+８）(1)static TestClass operator + (2)static explicit operator TestClass ,implicit
+９）拡張メソッド、(1)static (2)public static (3)this string s
+１０）デコンストラクター
+　(1)Deconstruct(out int No, out string? Name)　(2)(no1, name1) (3)Member(1, var test)
+  (4)(1, "yoko") (5){ No: 2, Name: "sho" } (6){ } (7)(1, "keita")
+
+
+(Chap_11)　Library
+**用語**
+１）ジェネリック
+２）SortedList , SortedDictionary
+３）IAsyncEnumerable
+４）null , 0
+５）Span<T>
+６）遅延実行
+７）.ToArray()、または.ToList()を使用する
+
+**コード**
+２）(1)new List<string>() { "Hello", "World" } (2)Add("test") (3) Remove("World") (4)slist[1]
+   (5)foreach (var s in slist) (6)Clear() (7)new Stack<int>() (8)Push(10) (9)st.Pop() (10)new Queue<int>()
+   (11)Enqueue(11) (12)q.Dequeue() (13)new Dictionary<string, Medal>() { ["Japan"] = new Medal(10, 20), }
+   (14)["China"] = new Medal(10, 20) (15)Add("US", new Medal(20, 25)) (16)kp.Key (17)kp.Value.gold
+   (18)Clear()
+   (19)var str = @$"
+        Price:{price:C}
+        Tax:{price * 0.08:#.##}
+        ";
+２）(1)IEnumerable<int> (2)yield break (3)yield return i
+３）(1)<Type> (2)<T>(in T p) where T : new()  (3)Info(t1)
+４）(1)using StreamWriter (2)new(fileName, false, System.Text.Encoding.Default) (3)WriteLine
+ (4)using StreamReader (5)new(fileName, System.Text.Encoding.Default) (6)line = sr.ReadLine()
+５）(1)static readonly HttpClient (2)async Task (3)await (4)Wait()
+６）(1)nums.Where(x => x < 30)
+*クエリ式：from n in nums where n < 30 select n  
+

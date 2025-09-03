@@ -1,0 +1,247 @@
+(Chap_4)　Control statement
+**用語**
+１）ループの中でその時点で処理を中止し、ループを抜けたいときに使用するキーワード文を答えよ。
+  また以降の処理は行わないがループを抜けない場合に使用するキーワード文を答えよ。
+
+**コード**
+〇　以下回答せよ。
+class Sample
+{
+    public static void Main()
+    {
+        // １）x(int型)が10より小さい場合、10倍し、15の時、3倍し、それ以外の場合マイナス倍せよ。
+        int x = 8;
+
+        // ２）int month = DateTime.Now.Month;で今月を取得し、switch文を使用し、1月なら「睦月」、
+        // 　それ以外なら(month + "月")を出力せよ。
+        int month = DateTime.Now.Month;
+
+        // ３）for文、while文、do-while文でそれぞれ0から3を出力せよ。
+
+        // ４）var j = new string[] { "グー", "チョキ", "パー" }; をforeach文で全て出力せよ。
+   ０    var j = new string[] { "グー", "チョキ", "パー" };
+
+    }
+}
+
+
+(Chap_5)　Class
+**用語**
+１）データメンバーを2つ答えよ。
+２）関数メンバーを４つ答えよ。（コンストラクタ、デストラクタ以外）
+３）クラスを宣言しただけの場合、入っている値は何か。
+４）メンバーにアクセスするには何演算子を使用するか。
+５）値を読み取り専用とするときのキーワードを答えよ。
+６）アクセス修飾子を省略するとどのレベルになるか。原則と例外を答えよ。
+７）実パラメータがメソッドの仮パラメータにコピーされる渡し方と、
+　実パラメータ自体を指し示すアドレスを仮パラメータに渡す渡し方をそれぞれ答えよ。
+８）アドレスを渡すときに、パラメータ自体の値を変えないキーワードと
+　パラメータに入れたときに値を受け取る専用のキーワードを答えよ。
+９）メソッドのオーバーロードは何が異なるものについて同じ名前のメソッドを複数定義できるか。
+１０）メソッドの中で定義される関数を何というか。
+１１）コンストラクタを省略すると、どういったコンストラクタが生成されるか。
+
+**コード**
+〇　以下回答せよ。
+//１）Carクラスを定義せよ(データメンバはpublic int seat=4のみ)。
+
+class Sample
+{
+    //２）以下のフィールドで型名を省略して、コンストラクタを呼び出せ。
+    static readonly Dictionary<int, Car> cars = new();
+    public static void Main()
+    {
+
+        //３）Car型の変数mycarを宣言し、インスタンス化せよ。
+
+        //４）返り値のない関数(PrintHello(int num))で、numが2以下の場合何もせずに終了し、numの数だけ"Hello"を繰り返せ。
+        // また規定値に10を設定し、名前付きパラメータで5を指定して呼び出せ。
+
+
+        //５）以下のカッコを埋めよ。
+        (1) SumAll((2) int[] array) //可変長引数を取る
+        {
+            int sum = 0;
+            foreach (var i in array)
+            {
+                sum += i;
+            }
+            return sum;
+        }
+        Console.WriteLine(SumAll((3)));//3+4+5
+    }
+}
+
+６）パラメータを3倍にして表示するメソッドについて以下のカッコを埋めよ。
+class Test
+{
+    public void TestFunc((1) int a) //値型を参照渡ししたい
+    {
+        a *= 3;
+        Console.WriteLine(a);
+    }
+}
+class Sample
+{
+    static void Main()
+    {
+        var test = new Test();
+        int b = 3;
+        test.TestFunc((2));
+    }
+}
+
+７）以下のカッコを埋めよ。
+class Car
+{
+    public string name;
+    public int seats;
+
+    //既定のコンストラクタ<1つ以上コンストラクタを定義する場合は必須>
+    (1) (2)()
+    {
+        name = "";
+        seats = 4;
+
+    }
+    (1) (2)(string name)
+    {
+        (3).name = name;
+        seats = 4;
+    }
+
+    //デストラクタ
+    (4)()
+    {
+        Console.WriteLine("Finish");
+    }
+}
+
+８）静的クラスについてカッコを埋めよ。
+(1) class Test
+{
+    private (1) int a; //静的メンバー
+    (1) (2)
+    {
+        a = 5; //静的コンストラクタ
+    }
+    public (1) void Display()
+    {
+        Console.WriteLine(a); //静的メソッド
+    }
+}
+class Sample
+{
+    static void Main()
+    {
+        (3).Display();
+    }
+}
+
+
+(Chap_6)　Inheritance
+**用語**
+１）C#の派生クラスは一つの基本クラスから作られる。このことを何というか。
+２）派生クラスのインスタンスを生成するときに走る3つの処理について順番に記載せよ。
+３）基本クラスと同じメンバーを再定義することを何というか。またキーワードは何か。
+　さらに自身のメンバーと基本クラスのメンバーにアクセスするキーワードを答えよ。
+４）複雑な処理をオブジェクト内部に隠し、外部からは公開された手段のみでアクセスできるようにする考え方を何というか。
+５）クラスメンバーの規定のアクセス修飾子は何か。派生クラスのみアクセスできる修飾子は何か。
+６）プロパティは、どのようなメンバーか。
+７）コンストラクタとオブジェクト初期化子でプロパティを設定できるようにするアクセサーは何か。
+８）複数のファイルに分割したり、宣言と定義を分割するためのクラスやメソッドにつけるキーワードは何ですか。
+
+**コード**
+１）次のカッコを埋めよ。DerivedクラスはBaseクラスから派生している。
+class Base
+{
+    public Base(string s)
+    {
+        Console.WriteLine(s);
+    }
+}
+
+class Derived (1)
+{
+    //基本クラスで定義されたパラメータ付きのコンストラクタの呼び出し:引数s2
+    public Derived(string s1, string s2) (2){
+        Console.WriteLine(s1);}
+
+    //このクラスで定義された別コンストラクタの呼び出し:引数 x.ToString(), s2
+    public Derived(int x, string s2) (3){ }
+}
+
+２）以下のカッコを埋めよ。
+class Music
+{
+    public (1) void BaseInfo() //継承自由
+    {
+        Console.WriteLine("Music");
+    }
+}
+
+class Song : Music
+{
+    public (2) void BaseInfo()
+    {
+        Console.WriteLine("Song");
+    }
+}
+
+３）以下のカッコを埋めよ。
+class SampleClass
+{
+    int a;
+    //プロパティPはフィールドaを使用
+    public int P
+    {
+        (1)
+        {
+            (2); //aに値をセットする
+        }
+        (3)
+        {
+            return this.a;
+        }
+    }
+    //自動プロパティ(__typeのようなフィールドが自動生成)
+    //初期値に"nothig"を設定
+    public string Type (4);
+}
+
+class Sample
+{
+    static void Main()
+    {
+        //オブジェクト初期化子で生成　(P = 6, Type = "test")
+        var sample = new SampleClass (5);
+    }
+}
+
+４）以下のカッコを埋めよ。
+class TestArray
+{
+    string[] strArray = new string[2];
+    //インデクサー
+    public (1) (2)
+    {
+        set { (3) }
+        get { return this.strArray[index]; }
+    }
+}
+
+class Sample
+{
+    static void Main()
+    {
+        //0:"a"、1:"b" で初期化
+        var t1 = new TestArray();
+        (4) = "a";
+        (5) = "b";
+        Console.WriteLine((6)); //1番目のindexで出力してください。
+        //オブジェクト初期化子で生成(0:"c",1:"d")
+        var t2 = new TestArray (7);
+    }
+}
+
+

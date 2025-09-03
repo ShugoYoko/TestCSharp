@@ -1,0 +1,109 @@
+(Chap_4)　Control statement
+**用語**
+１）break;  continue;
+
+**コード**
+１）
+        if (x < 10)
+        {
+            x *= 10;
+        }
+        else if (x == 15)
+        {
+            x *= 3;
+        }
+        else
+        {
+            x = -x;
+        }
+２）
+        switch (month)
+        {
+            case 1:
+                Console.WriteLine("睦月");
+                break;
+            default:
+                Console.WriteLine(month + "月");
+                break;
+        }
+３）
+        //カウンター変数はfor文のなかで変化させないこと
+        for (int i = 0; i <= 3; i++)
+        {
+            Console.WriteLine(i);
+        }
+
+        int j = 0;
+        while (j <= 3)
+        {
+            Console.WriteLine(j);
+            ++j;
+        }
+
+        int k = 0;
+        do
+        {
+            Console.WriteLine(k);
+            ++k;
+        } while (k <= 3);
+４）
+        foreach (var i in j)
+        {
+            Console.WriteLine(i);
+        }
+
+
+(Chap_5)　Class
+**用語**
+１）フィールド<メンバー変数>、定数
+２）メソッド、プロパティ、イベント、インデクサー
+３）null
+４）ドット演算子(.)
+５）readonly
+６）基本private。enumとインターフェースのメンバーはpublic
+７）値渡し、参照渡し
+８）in <パラメータに渡すときに省略可>、out
+９）パラメータリスト
+１０）ローカル関数
+１１）フィールドに初期値か規定値が入った何も処理しないコンストラクタ
+
+**コード**
+１）
+class Car
+{
+    public int seat = 4;
+}
+２）static readonly Dictionary<int, Car> cars= new();
+３）var mycar = new Car();
+４）
+        void PrintHello(int num = 10)
+        {
+            if (num <= 2) { return; }
+            for (int i = 0; i < num; i++)
+            {
+                Console.WriteLine("Hello");
+            }
+        }
+        PrintHello(num: 5);
+５）(1)int (2)params （3）3, 4, 5
+６）(1)ref (2)ref b
+７）(1)public (2)Car (3)this (4)~Car
+８）(1)static (2)Test() (3)Test
+
+
+(Chap_6)　Inheritance
+**用語**
+１）単一継承
+２）1.インスタンスメンバーの初期化、２．基本クラスのコンストラクター、３．派生クラスのコンストラクタ
+３）隠蔽、new、this、base
+４）カプセル化
+５）private  protected
+６）メソッドによってのみアクセスできる(アクセサー)ようにしたメンバー
+７）init
+８）partial <自動生成とユーザー作成を分ける>
+
+**コード**
+１）(1): Base (2): base(s2) (3): this(x.ToString(), s2)
+２）(1)virtual (2)override 
+３）(1) set (2)this.a = value (3)get (4) { get; set; } = "nothing" (5){ P = 6, Type = "test" }
+４）(1)string (2)this[int index] (3)this.strArray[index] = value; (4)t1[0] (5)t1[1] (6)t1[1] (7){ [0] = "c", [1] = "d" }
